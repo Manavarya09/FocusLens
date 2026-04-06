@@ -9,6 +9,18 @@ pub struct Session {
     pub meeting_title: String,
 }
 
+impl Session {
+    pub fn new(platform: String, title: String) -> Self {
+        Self {
+            id: uuid::Uuid::new_v4().to_string(),
+            start_time: chrono::Utc::now().timestamp(),
+            end_time: None,
+            platform,
+            meeting_title: title,
+        }
+    }
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Metrics {
     pub timestamp: i64,
